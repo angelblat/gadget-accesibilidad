@@ -1,0 +1,135 @@
+:root {
+  --ga-bg: #ffffff;
+  --ga-text: #111827;
+  --ga-border: #d1d5db;
+  --ga-primary: #1d4ed8;
+  --ga-primary-hover: #1e40af;
+  --ga-surface: #f3f4f6;
+  --ga-focus: #f59e0b;
+}
+
+.ga-contenedor {
+  position: fixed;
+  bottom: 1.25rem;
+  right: 1.25rem;
+  z-index: 9999;
+  font-family: system-ui, -apple-system, sans-serif;
+  font-size: 1rem;
+  line-height: 1.5;
+}
+
+.ga-boton-flotante {
+  width: 3.5rem;
+  height: 3.5rem;
+  min-width: 44px;
+  min-height: 44px;
+  border-radius: 50%;
+  border: 2px solid #ffffff;
+  background-color: var(--ga-primary);
+  color: #ffffff;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
+  position: relative;
+}
+
+.ga-boton-flotante:hover {
+  background-color: var(--ga-primary-hover);
+}
+
+.ga-boton-flotante:focus-visible,
+.ga-panel button:focus-visible {
+  outline: 3px solid var(--ga-focus);
+  outline-offset: 2px;
+}
+
+.ga-indicador-activo {
+  position: absolute;
+  top: 0.15rem;
+  right: 0.15rem;
+  width: 0.75rem;
+  height: 0.75rem;
+  border-radius: 50%;
+  background-color: #f97316;
+  border: 2px solid #ffffff;
+  display: none;
+}
+
+.ga-boton-flotante.tiene-ajustes .ga-indicador-activo {
+  display: block;
+}
+
+.ga-panel {
+  position: fixed;
+  bottom: 5.5rem;
+  right: 1.25rem;
+  width: 22.5rem;
+  max-width: calc(100vw - 2.5rem);
+  max-height: calc(100vh - 7rem);
+  overflow-y: auto;
+  background-color: var(--ga-bg);
+  color: var(--ga-text);
+  border: 1px solid var(--ga-border);
+  border-radius: 0.75rem;
+  padding: 1.25rem;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.25);
+}
+
+.ga-panel[hidden] {
+  display: none;
+}
+
+.ga-cabecera {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid var(--ga-border);
+  padding-bottom: 0.75rem;
+  margin-bottom: 1rem;
+}
+
+.ga-titulo {
+  margin: 0;
+  font-size: 1.125rem;
+  font-weight: 700;
+  color: var(--ga-text);
+}
+
+.ga-cerrar {
+  min-width: 44px;
+  min-height: 44px;
+  background: transparent;
+  border: 1px solid var(--ga-border);
+  border-radius: 0.5rem;
+  color: var(--ga-text);
+  font-size: 1.25rem;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.ga-cerrar:hover {
+  background-color: var(--ga-surface);
+}
+
+@media (max-width: 480px) {
+  .ga-panel {
+    left: 0;
+    right: 0;
+    bottom: 0;
+    width: 100%;
+    max-width: 100%;
+    max-height: 75vh;
+    border-radius: 1rem 1rem 0 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ga-panel,
+  .ga-boton-flotante {
+    transition: none;
+  }
+}
